@@ -1,2 +1,9 @@
 allowBuilds:
   sharp: true
+overrides:
+  source-map-js: '1.2.2'
+  '@eslint/eslintrc>js-yaml': '4.3.2'
+  'minimatch@3>brace-expansion': '1.1.21'
+  '@typescript-eslint/typescript-estree>minimatch': '11.0.8'
+  'eslint-plugin-react-hooks>zod': '4.6.6'
+  'eslint>cross-spawn': '7.1.0'
