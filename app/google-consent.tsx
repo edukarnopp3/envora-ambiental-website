@@ -55,7 +55,7 @@ export default function GoogleConsent() {
   return (
     <aside className="cookie-banner" aria-label="Preferências de privacidade">
       <p>
-        A Envora utiliza cookies opcionais para medir visitas e conversões. Você pode aceitar ou continuar sem o armazenamento desses cookies. <a href="/privacidade">Saiba mais</a>.
+        Usamos cookies opcionais para medir visitas e conversões. Você pode aceitar ou recusar. <a href="/privacidade">Saiba mais</a>.
       </p>
       <div>
         <button type="button" className="cookie-reject" onClick={() => choose("rejected")}>Recusar</button>

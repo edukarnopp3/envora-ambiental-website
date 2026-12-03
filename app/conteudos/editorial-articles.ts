@@ -131,7 +131,7 @@ export const editorialArticles: ContentArticle[] = [
       },
       {
         "label": "Lei Complementar nº 140/2011 — artigo 14, § 4º",
-        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp140.htm"
+        "url": "https://www2.camara.leg.br/legin/fed/leicom/2011/leicomplementar-140-8-dezembro-2011-611919-normaatualizada-pl.html"
       }
     ]
   },
@@ -783,7 +783,7 @@ export const editorialArticles: ContentArticle[] = [
     "sources": [
       {
         "label": "Lei Federal nº 12.305/2010 — Política Nacional de Resíduos Sólidos",
-        "url": "https://planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12305.htm"
+        "url": "https://www2.camara.leg.br/legin/fed/lei/2010/lei-12305-2-agosto-2010-607598-normaatualizada-pl.html"
       },
       {
         "label": "Prefeitura de Joinville — serviço de PGRSS",
@@ -1023,7 +1023,7 @@ export const editorialArticles: ContentArticle[] = [
     "sources": [
       {
         "label": "Lei Federal nº 12.305/2010 — Política Nacional de Resíduos Sólidos",
-        "url": "https://planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12305.htm"
+        "url": "https://www2.camara.leg.br/legin/fed/lei/2010/lei-12305-2-agosto-2010-607598-normaatualizada-pl.html"
       },
       {
         "label": "Prefeitura de Joinville — emitir MTR",
@@ -1287,7 +1287,7 @@ export const editorialArticles: ContentArticle[] = [
       },
       {
         "label": "Lei Complementar nº 140/2011 — artigo 14, § 4º",
-        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp140.htm"
+        "url": "https://www2.camara.leg.br/legin/fed/leicom/2011/leicomplementar-140-8-dezembro-2011-611919-normaatualizada-pl.html"
       }
     ]
   }

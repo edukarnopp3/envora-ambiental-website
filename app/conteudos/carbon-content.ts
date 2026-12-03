@@ -66,7 +66,7 @@ export const carbonArticles: ContentArticle[] = [
       { label: "Inventário de GEE: primeiro medir, depois compensar", href: "/conteudos/inventario-de-gee-primeiro-medir" }
     ],
     sources: [
-      { label: "Planalto — Lei nº 15.042/2024, que institui o SBCE", url: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l15042.htm" },
+      { label: "Câmara dos Deputados — Lei nº 15.042/2024, que institui o SBCE", url: "https://www2.camara.leg.br/legin/fed/lei/2024/lei-15042-11-dezembro-2024-796690-normaatualizada-pl.html" },
       { label: "Ministério da Fazenda — Secretaria Extraordinária do Mercado de Carbono", url: "https://www.gov.br/fazenda/pt-br/composicao/orgaos/mercado-de-carbono" },
       { label: "ICVCM — Core Carbon Principles", url: "https://icvcm.org/core-carbon-principles/" }
     ]
@@ -152,7 +152,7 @@ export const carbonArticles: ContentArticle[] = [
     sources: [
       { label: "GHG Protocol — padrões para inventários corporativos e cadeia de valor", url: "https://ghgprotocol.org/standards" },
       { label: "FGV EAESP — Programa Brasileiro GHG Protocol", url: "https://eaesp.fgv.br/centros/centro-estudos-sustentabilidade/projetos/programa-brasileiro-ghg-protocol" },
-      { label: "Planalto — Lei nº 15.042/2024, que institui o SBCE", url: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l15042.htm" }
+      { label: "Câmara dos Deputados — Lei nº 15.042/2024, que institui o SBCE", url: "https://www2.camara.leg.br/legin/fed/lei/2024/lei-15042-11-dezembro-2024-796690-normaatualizada-pl.html" }
     ]
   }
 ];

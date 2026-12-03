@@ -593,7 +593,7 @@ select:focus,input:focus,textarea:focus { border-color:var(--forest); box-shadow
   .site-footer-bottom { grid-template-columns:1fr 1fr; gap:14px; }
   .site-footer-bottom>span { justify-self:end; }
   .mobile-sticky { position:fixed; right:0; bottom:0; left:0; z-index:60; display:flex; align-items:center; justify-content:center; gap:16px; min-height:78px; height:auto; padding:12px 20px max(12px,env(safe-area-inset-bottom)); background:var(--brand); color:white; font-size:16px; line-height:1.35; font-weight:700; }
-  .cookie-banner { right:12px; bottom:70px; grid-template-columns:1fr; gap:16px; width:calc(100% - 24px); padding:18px; }
+  .cookie-banner { top:calc(88px + env(safe-area-inset-top)); right:12px; bottom:auto; grid-template-columns:1fr; gap:8px; width:calc(100% - 24px); padding:12px; }
   .cookie-banner>div { justify-content:flex-end; }
   .privacy-page { padding:0 24px 70px; }
   .privacy-page>header { min-height:78px; }
