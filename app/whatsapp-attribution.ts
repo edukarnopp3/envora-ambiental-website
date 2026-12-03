@@ -1,7 +1,9 @@
+import { BUSINESS } from "./business-info";
+
 const CONSENT_KEY = "envora_google_consent";
 const CLICK_ID_KEY = "envora_google_ads_gclid";
 const CLICK_ID_MAX_AGE_MS = 90 * 24 * 60 * 60 * 1000;
-const WA_NUMBER = "554784940063";
+const WA_NUMBER = BUSINESS.phoneHref.replace(/^tel:\+/, "");
 
 type StoredClickId = {
   value: string;
