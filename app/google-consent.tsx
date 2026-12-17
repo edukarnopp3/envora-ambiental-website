@@ -34,8 +34,26 @@ export default function GoogleConsent() {
       });
     }
 
+    function reopen(event: globalThis.MouseEvent) {
+      const target = event.target as Element | null;
+      if (!target?.closest("[data-cookie-preferences]")) return;
+      event.preventDefault();
+      window.localStorage.removeItem(CONSENT_KEY);
+      clearGoogleAdsClickId();
+      stopPostHog();
+      window.gtag?.("consent", "update", {
+        ad_storage: "denied",
+        analytics_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+      });
+      setConsent(null);
+    }
+    document.addEventListener("click", reopen);
+
     return () => {
       if (consentTimer !== undefined) window.clearTimeout(consentTimer);
+      document.removeEventListener("click", reopen);
     };
   }, []);
 
@@ -62,7 +80,7 @@ export default function GoogleConsent() {
   return (
     <aside className="cookie-banner" aria-label="Preferências de privacidade">
       <p>
-        Usamos cookies opcionais para medir visitas, cliques e conversões (Google e PostHog). Você pode aceitar ou recusar. <a href="/privacidade">Saiba mais</a>.
+        Usamos cookies opcionais para medir cliques e conversões (Google e PostHog). Você pode aceitar ou recusar; a contagem de visitas sem cookies continua ativa. <a href="/privacidade">Saiba mais</a>.
       </p>
       <div>
         <button type="button" className="cookie-reject" onClick={() => choose("rejected")}>Recusar</button>

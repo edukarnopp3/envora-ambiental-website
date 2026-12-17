@@ -33,11 +33,28 @@ function hasConsent(): boolean {
   }
 }
 
-function stripFieldValues(event: { properties?: Record<string, unknown> } | null) {
+type PostHogEvent = { properties?: Record<string, unknown> } | null;
+
+// Os links de WhatsApp levam no endereço o texto que a pessoa escreveu na triagem.
+// Endereços de links e valores de campos nunca vão para o PostHog.
+function sanitizeEvent(event: PostHogEvent) {
   try {
-    const chain = event?.properties?.$elements_chain;
-    if (event?.properties && typeof chain === "string") {
-      event.properties.$elements_chain = chain.replace(/attr__value="[^"]*"/g, "");
+    const properties = event?.properties;
+    if (!properties) return event;
+    delete properties.$external_click_url;
+    const chain = properties.$elements_chain;
+    if (typeof chain === "string") {
+      properties.$elements_chain = chain
+        .replace(/attr__value="[^"]*"/g, "")
+        .replace(/attr__href="[^"]*"/g, 'attr__href=""');
+    }
+    const elements = properties.$elements;
+    if (Array.isArray(elements)) {
+      elements.forEach((element: Record<string, unknown>) => {
+        delete element.attr__href;
+        delete element.attr__value;
+        delete element.href;
+      });
     }
   } catch {
     // Medição é opcional; nunca quebra o site.
@@ -47,7 +64,10 @@ function stripFieldValues(event: { properties?: Record<string, unknown> } | null
 
 function initialize() {
   const posthog = window.posthog;
-  if (!posthog || ready) return;
+  if (!posthog || ready || !hasConsent()) {
+    loading = false;
+    return;
+  }
   posthog.init(POSTHOG_KEY, {
     api_host: `${window.location.origin}/ingest`,
     ui_host: "https://eu.posthog.com",
@@ -61,7 +81,8 @@ function initialize() {
     disable_session_recording: true,
     respect_dnt: true,
     secure_cookie: true,
-    before_send: stripFieldValues,
+    mask_personal_data_properties: true,
+    before_send: sanitizeEvent,
   });
   posthog.register({ site: "envora" });
   ready = true;

@@ -48,7 +48,7 @@ function WhatsAppLink({ children, message, source, className = "" }: {
   source: string;
   className?: string;
 }) {
-  return <a className={className} href={wa(message)} target="_blank" rel="noreferrer" onClick={(event) => trackWhatsAppClick(event, source, message)}>{children}</a>;
+  return <a className={`${className} ph-no-capture`.trim()} href={wa(message)} target="_blank" rel="noreferrer" onClick={(event) => trackWhatsAppClick(event, source, message)}>{children}</a>;
 }
 
 function ServiceGroupMark({ group }: { group: string }) {
@@ -593,7 +593,7 @@ export default function EnvoraLanding() {
             <a className="site-footer-social" href="https://www.instagram.com/envoraambiental/" target="_blank" rel="noopener noreferrer" onClick={() => track("instagram_click", { source: "footer" })} aria-label="Instagram da Envora Ambiental">
               <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" /></svg>
             </a>
-            <a className="site-footer-social" href={wa(baseMessage)} target="_blank" rel="noreferrer" onClick={(event) => trackWhatsAppClick(event, "footer_social", baseMessage)} aria-label="WhatsApp da Envora">
+            <a className="site-footer-social ph-no-capture" href={wa(baseMessage)} target="_blank" rel="noreferrer" onClick={(event) => trackWhatsAppClick(event, "footer_social", baseMessage)} aria-label="WhatsApp da Envora">
               <WhatsAppMark />
             </a>
           </div>
@@ -619,7 +619,7 @@ export default function EnvoraLanding() {
 
         <div className="site-footer-column site-footer-contact">
           <h2>Contato</h2>
-          <a href={wa(baseMessage)} target="_blank" rel="noreferrer" onClick={(event) => trackWhatsAppClick(event, "footer_contact", baseMessage)}>WhatsApp</a>
+          <a className="ph-no-capture" href={wa(baseMessage)} target="_blank" rel="noreferrer" onClick={(event) => trackWhatsAppClick(event, "footer_contact", baseMessage)}>WhatsApp</a>
           <a href="tel:+5547984940063" onClick={() => track("phone_click", { source: "footer" })}>(47) 98494-0063</a>
           <a href="mailto:envoraambiental@gmail.com" onClick={() => track("email_click", { source: "footer" })}>envoraambiental@gmail.com</a>
           <span>Joinville · Santa Catarina</span>
@@ -631,6 +631,7 @@ export default function EnvoraLanding() {
         <div className="site-footer-bottom">
           <p>© 2026 Envora Consultoria Ambiental. Todos os direitos reservados.</p>
           <a href="/privacidade">Privacidade</a>
+          <button type="button" className="cookie-preferences-link" data-cookie-preferences="">Preferências de cookies</button>
           <span>Joinville · SC</span>
         </div>
       </footer>
