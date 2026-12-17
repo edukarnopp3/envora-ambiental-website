@@ -42,6 +42,19 @@ function sanitizeEvent(event: PostHogEvent) {
     const properties = event?.properties;
     if (!properties) return event;
     delete properties.$external_click_url;
+    for (const key of ["$referrer", "$initial_referrer", "$session_entry_referrer", "$current_url", "$session_entry_url", "$initial_current_url"]) {
+      const value = properties[key];
+      if (typeof value === "string" && value.includes("?")) {
+        try {
+          const url = new URL(value);
+          url.search = "";
+          url.hash = "";
+          properties[key] = url.toString();
+        } catch {
+          properties[key] = value.split("?")[0];
+        }
+      }
+    }
     const chain = properties.$elements_chain;
     if (typeof chain === "string") {
       properties.$elements_chain = chain

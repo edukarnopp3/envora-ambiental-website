@@ -20,18 +20,19 @@ function canUseStorage(): boolean {
   }
 }
 
+// O GCLID do Google Ads usa só letras, números, "-" e "_". Qualquer outro texto é descartado,
+// para que um link adulterado não coloque texto livre na mensagem do WhatsApp.
+const CLICK_ID_PATTERN = /^[A-Za-z0-9_-]{10,512}$/;
+
+function isValidClickId(value: string): boolean {
+  return CLICK_ID_PATTERN.test(value);
+}
+
 export function captureGoogleAdsClickId(): void {
   if (!canUseStorage()) return;
 
   const value = new URLSearchParams(window.location.search).get("gclid")?.trim();
-  if (
-    !value ||
-    value.length > 2048 ||
-    [...value].some((character) => {
-      const code = character.charCodeAt(0);
-      return code <= 31 || code === 127;
-    })
-  ) return;
+  if (!value || !isValidClickId(value)) return;
 
   try {
     const stored: StoredClickId = { value, capturedAt: Date.now() };
@@ -62,8 +63,7 @@ function getGoogleAdsClickId(): string | null {
     const age = Date.now() - Number(stored.capturedAt);
     if (
       typeof stored.value !== "string" ||
-      !stored.value ||
-      stored.value.length > 2048 ||
+      !isValidClickId(stored.value) ||
       !Number.isFinite(age) ||
       age < 0 ||
       age > CLICK_ID_MAX_AGE_MS
