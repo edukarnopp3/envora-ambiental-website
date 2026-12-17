@@ -3,6 +3,7 @@ import type { ContentArticle } from "./content-data";
 export const carbonArticles: ContentArticle[] = [
   {
     slug: "creditos-de-carbono-como-avaliar",
+    notice: "Texto informativo. A Envora não elabora inventários de GEE nem avalia, intermedia ou vende créditos de carbono. Para esse serviço, procure um profissional ou organização especializada.",
     category: "Mercado de carbono",
     title: "Créditos de carbono: o que verificar antes de comprar?",
     description: "Entenda o que representa um crédito de carbono e como avaliar projeto, metodologia, registro e alegações climáticas antes da compra.",
@@ -73,6 +74,7 @@ export const carbonArticles: ContentArticle[] = [
   },
   {
     slug: "inventario-de-gee-primeiro-medir",
+    notice: "Texto informativo. A Envora não elabora inventários de GEE nem avalia, intermedia ou vende créditos de carbono. Para esse serviço, procure um profissional ou organização especializada.",
     category: "Gestão de emissões",
     title: "Inventário de GEE: primeiro medir, depois compensar",
     description: "Veja como um inventário de gases de efeito estufa organiza fontes, limites e dados para orientar decisões de redução e avaliar créditos de carbono.",

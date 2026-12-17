@@ -79,7 +79,7 @@ export default async function ContentPage({ params }: ContentPageProps) {
       <header className="service-topbar">
         <Link className="brand" href="/" aria-label="Envora Ambiental - início"><Image src="/envora-logo-horizontal.svg" alt="Envora Ambiental" width={360} height={88} priority /></Link>
         <nav aria-label="Navegação da página de conteúdo"><Link href="/conteudos">Blog</Link><Link href="/#solucoes">Serviços</Link></nav>
-        <ServiceWhatsAppLink service={article.category} className="button button-small">Falar com especialista</ServiceWhatsAppLink>
+        {!article.notice && <ServiceWhatsAppLink service={article.category} className="button button-small">Falar com especialista</ServiceWhatsAppLink>}
       </header>
 
       <main>
@@ -89,6 +89,7 @@ export default async function ContentPage({ params }: ContentPageProps) {
             <p className="eyebrow">{article.category}</p>
             <h1>{article.title}</h1>
             <p className="content-article-lead">{article.lead}</p>
+            {article.notice && <p className="content-article-notice" role="note"><strong>Aviso:</strong> {article.notice}</p>}
             <div className="content-article-meta">
               <span>Publicado em <time dateTime={article.publishedAt}>{new Intl.DateTimeFormat("pt-BR", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${article.publishedAt}T12:00:00Z`))}</time></span>
               {article.updatedAt && <span>Atualizado em <time dateTime={article.updatedAt}>{new Intl.DateTimeFormat("pt-BR", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${article.updatedAt}T12:00:00Z`))}</time></span>}
@@ -132,12 +133,20 @@ export default async function ContentPage({ params }: ContentPageProps) {
           </aside>
         </article>
 
-        <section className="service-final-cta">
-          <p className="eyebrow">Aplicação ao seu caso</p>
-          <h2>Você conta o que está acontecendo. A Envora identifica o próximo passo.</h2>
-          {article.serviceSlug && <p><Link href={`/servicos/${article.serviceSlug}`}>Conheça o atendimento da Envora para esta demanda →</Link></p>}
-          <ServiceWhatsAppLink service={article.category} className="button service-primary">Falar com a Envora <span aria-hidden="true">↗</span></ServiceWhatsAppLink>
-        </section>
+        {article.notice ? (
+          <section className="service-final-cta">
+            <p className="eyebrow">Serviços da Envora</p>
+            <h2>Veja o que a Envora faz em licenciamento e regularização ambiental.</h2>
+            <p><Link href="/#solucoes">Ver serviços →</Link></p>
+          </section>
+        ) : (
+          <section className="service-final-cta">
+            <p className="eyebrow">Aplicação ao seu caso</p>
+            <h2>Você conta o que está acontecendo. A Envora identifica o próximo passo.</h2>
+            {article.serviceSlug && <p><Link href={`/servicos/${article.serviceSlug}`}>Conheça o atendimento da Envora para esta demanda →</Link></p>}
+            <ServiceWhatsAppLink service={article.category} className="button service-primary">Falar com a Envora <span aria-hidden="true">↗</span></ServiceWhatsAppLink>
+          </section>
+        )}
       </main>
 
       <footer className="service-footer">

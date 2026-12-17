@@ -11,6 +11,7 @@ export type ContentArticle = {
   updatedAt?: string;
   readingTime: string;
   serviceSlug?: string;
+  notice?: string;
   lead: string;
   sections: Array<{
     title: string;
