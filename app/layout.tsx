@@ -136,6 +136,7 @@ gtag('config', '${GOOGLE_TAG_ID}');`}
         />
         {children}
         <GoogleConsent />
+        <Script id="envora-vercel-insights" src="/_vercel/insights/script.js" strategy="afterInteractive" />
       </body>
     </html>
   );

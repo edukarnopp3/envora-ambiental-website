@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { captureGoogleAdsClickId, clearGoogleAdsClickId } from "./whatsapp-attribution";
+import { startPostHog, stopPostHog } from "./posthog-analytics";
 
 const CONSENT_KEY = "envora_google_consent";
 
@@ -24,6 +25,7 @@ export default function GoogleConsent() {
 
     if (stored === "accepted") {
       captureGoogleAdsClickId();
+      startPostHog();
       window.gtag?.("consent", "update", {
         ad_storage: "granted",
         analytics_storage: "granted",
@@ -39,8 +41,13 @@ export default function GoogleConsent() {
 
   function choose(value: "accepted" | "rejected") {
     window.localStorage.setItem(CONSENT_KEY, value);
-    if (value === "accepted") captureGoogleAdsClickId();
-    else clearGoogleAdsClickId();
+    if (value === "accepted") {
+      captureGoogleAdsClickId();
+      startPostHog();
+    } else {
+      clearGoogleAdsClickId();
+      stopPostHog();
+    }
     setConsent(value);
     window.gtag?.("consent", "update", {
       ad_storage: value === "accepted" ? "granted" : "denied",
@@ -55,7 +62,7 @@ export default function GoogleConsent() {
   return (
     <aside className="cookie-banner" aria-label="Preferências de privacidade">
       <p>
-        Usamos cookies opcionais para medir visitas e conversões. Você pode aceitar ou recusar. <a href="/privacidade">Saiba mais</a>.
+        Usamos cookies opcionais para medir visitas, cliques e conversões (Google e PostHog). Você pode aceitar ou recusar. <a href="/privacidade">Saiba mais</a>.
       </p>
       <div>
         <button type="button" className="cookie-reject" onClick={() => choose("rejected")}>Recusar</button>

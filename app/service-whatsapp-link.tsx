@@ -2,6 +2,7 @@
 
 import type { CSSProperties, MouseEvent } from "react";
 import { trackWhatsAppClickConversion } from "./google-ads-events";
+import { capturePostHogEvent } from "./posthog-analytics";
 import { buildWhatsAppHref } from "./whatsapp-attribution";
 
 export default function ServiceWhatsAppLink({ service, className, children, style, situation, placement, contextPrompt, message: customMessage }: {
@@ -20,6 +21,7 @@ export default function ServiceWhatsAppLink({ service, className, children, styl
     event.currentTarget.href = buildWhatsAppHref(message, true);
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: "whatsapp_click", source: `pagina_servico_${service}`, situation: situation ?? "nao_informada", placement: placement ?? "service", page_path: window.location.pathname });
+    capturePostHogEvent("whatsapp_click", { source: `pagina_servico_${service}`, situation: situation ?? "nao_informada", placement: placement ?? "service" });
     trackWhatsAppClickConversion();
   }
 

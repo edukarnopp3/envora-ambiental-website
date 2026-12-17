@@ -3,6 +3,7 @@
 import Image from "next/image";
 import styles from "./links.module.css";
 import { trackWhatsAppClickConversion } from "../google-ads-events";
+import { capturePostHogEvent } from "../posthog-analytics";
 import { buildWhatsAppHref } from "../whatsapp-attribution";
 
 const WHATSAPP_MESSAGE = "Olá, encontrei a Envora pelo Instagram e gostaria de conversar sobre uma demanda ambiental.";
@@ -16,6 +17,7 @@ declare global {
 function recordClick(channel: "whatsapp" | "site" | "email") {
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event: "links_hub_click", channel });
+  capturePostHogEvent(channel === "whatsapp" ? "whatsapp_click" : "links_hub_click", { source: "links_instagram", channel });
   if (channel === "whatsapp") trackWhatsAppClickConversion();
 }
 

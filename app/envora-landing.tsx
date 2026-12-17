@@ -5,6 +5,7 @@ import type { MouseEvent } from "react";
 import Link from "next/link";
 import HeroBackgroundVideo from "./hero-background-video";
 import { trackWhatsAppClickConversion } from "./google-ads-events";
+import { capturePostHogEvent } from "./posthog-analytics";
 import { buildWhatsAppHref } from "./whatsapp-attribution";
 import { BUSINESS } from "./business-info";
 
@@ -17,6 +18,7 @@ declare global {
 function track(event: string, details: Record<string, unknown> = {}) {
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event, ...details });
+  capturePostHogEvent(event, details);
 }
 
 function trackWhatsAppClick(event: MouseEvent<HTMLAnchorElement>, source: string, message: string) {
