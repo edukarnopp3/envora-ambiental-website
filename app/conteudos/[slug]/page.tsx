@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import ServiceWhatsAppLink from "../../service-whatsapp-link";
 import { SITE_URL } from "../../site-url";
 import { contentArticleBySlug, contentArticles } from "../content-data";
+import { seoRelatedLinks } from "../../seo-links";
 
 type ContentPageProps = { params: Promise<{ slug: string }> };
 
@@ -53,6 +54,12 @@ export default async function ContentPage({ params }: ContentPageProps) {
   const { slug } = await params;
   const article = contentArticleBySlug.get(slug);
   if (!article) notFound();
+
+  const existingRelated = article.relatedLinks ?? [];
+  const extraRelated = (seoRelatedLinks[`/conteudos/${article.slug}`] ?? [])
+    .filter((item) => !existingRelated.some((current) => current.href === item.href))
+    .map(({ href, label }) => ({ href, label }));
+  const relatedLinks = [...existingRelated, ...extraRelated];
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -114,9 +121,9 @@ export default async function ContentPage({ params }: ContentPageProps) {
             <div>{article.faq.map((item) => <article key={item.question}><h3>{item.question}</h3><p>{item.answer}</p></article>)}</div>
           </section>}
 
-          {article.relatedLinks && <aside className="content-article-related" aria-labelledby="content-related-title">
+          {relatedLinks.length > 0 && <aside className="content-article-related" aria-labelledby="content-related-title">
             <p className="section-index" id="content-related-title">Continue a leitura</p>
-            <ul>{article.relatedLinks.map((item) => <li key={item.href}><Link href={item.href}>{item.label}<span aria-hidden="true">↗</span></Link></li>)}</ul>
+            <ul>{relatedLinks.map((item) => <li key={item.href}><Link href={item.href}>{item.label}<span aria-hidden="true">↗</span></Link></li>)}</ul>
           </aside>}
 
           <aside className="content-article-sources" aria-labelledby="content-sources-title">

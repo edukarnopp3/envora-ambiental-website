@@ -45,7 +45,7 @@ test("server-renders the Envora landing page with production metadata", async ()
   assert.equal(response.headers.get("x-content-type-options"), "nosniff");
 
   const html = await response.text();
-  assert.match(html, /<title>Envora \| Consultoria Ambiental em Joinville<\/title>/);
+  assert.match(html, /<title>Consultoria Ambiental em Joinville \| Licenças \| Envora<\/title>/);
   assert.match(html, /Clareza para seu projeto avançar\./i);
   assert.match(html, /https:\/\/envorambiental\.com\.br/);
   assert.match(html, /https:\/\/wa\.me\/5547984940063\?text=/);
@@ -171,11 +171,18 @@ test("links every service card to a dedicated official-source page", async () =>
     }
   }
 
-  for (const legacyPath of ["pgrs", "pgrss", "pgrcc"]) {
+  for (const legacyPath of ["pgrs", "pgrcc"]) {
     const response = await render(`/servicos/${legacyPath}`);
     assert.equal(response.status, 200);
     assert.match(response.url, /\/servicos\/planos-de-gerenciamento-de-residuos$/);
   }
+
+  const pgrss = await render("/servicos/pgrss");
+  assert.equal(pgrss.status, 200);
+  assert.match(pgrss.url, /\/servicos\/pgrss$/);
+  const pgrssHtml = await pgrss.text();
+  assert.match(pgrssHtml, /<title>PGRSS em Joinville para Clínicas e Consultórios \| Envora<\/title>/);
+  assert.equal((pgrssHtml.match(/<h1\b/g) ?? []).length, 1);
 });
 
 test("publishes original environmental content pages with official sources", async () => {

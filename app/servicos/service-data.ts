@@ -281,6 +281,27 @@ export const servicePages: ServicePageData[] = [
     ],
   },
   {
+    slug: "pgrss",
+    shortTitle: "PGRSS",
+    title: "O PGRSS precisa refletir a rotina real do estabelecimento.",
+    eyebrow: "Plano de Gerenciamento de Resíduos de Serviços de Saúde",
+    description: "PGRSS para clínicas, consultórios, veterinárias e laboratórios em Joinville: levantamento da rotina, elaboração ou revisão do plano e orientação de implantação.",
+    intro: "O PGRSS organiza o que o estabelecimento gera de resíduo e o caminho de cada um, da separação à destinação. O plano parte dos procedimentos realizados, não de um modelo genérico.",
+    highlights: ["Rotina levantada", "Resíduos e fluxos descritos", "Plano elaborado ou revisado"],
+    applies: "A RDC Anvisa nº 222/2018 trata das etapas de manejo: segregação, acondicionamento, armazenamento, coleta e destinação. Clínicas, consultórios, veterinárias e laboratórios precisam avaliar o plano aplicável; as exigências de apresentação dependem da atividade e do tipo de estabelecimento, e devem ser confirmadas com a Vigilância Sanitária.",
+    process: [
+      "Levantamos os procedimentos realizados, a equipe, os pontos de geração, os recipientes, os locais de armazenamento e os prestadores envolvidos.",
+      "Conferimos segregação, acondicionamento, armazenamento, coleta, destinação e os comprovantes disponíveis, incluindo planos anteriores.",
+      "Elaboramos ou revisamos o PGRSS, com responsabilidades, procedimentos e registros compatíveis com o escopo contratado.",
+    ],
+    deliverable: "PGRSS estruturado para a rotina do estabelecimento, com fluxos de resíduos, responsabilidades e registros necessários para a gestão.",
+    boundary: "Coleta, transporte e destinação têm contratação própria, salvo previsão expressa no escopo. A exigência de apresentação do plano deve ser confirmada com a Vigilância Sanitária.",
+    sources: [
+      pmj("Elaborar Plano de Gerenciamento de Resíduos de Serviços de Saúde", "servicos/elaborar-plano-de-gerenciamento-de-residuos-de-servicos-de-saude/"),
+      { label: "Vigilância Sanitária de SC — PGRSS", url: "https://vigilanciasanitaria.saude.sc.gov.br/index.php/servicos/profissionais-ses/saude-ambiental/pgrss.html" },
+    ],
+  },
+  {
     slug: "mtr-e-documentacao-de-residuos",
     shortTitle: "MTR e documentação de resíduos",
     title: "O transporte termina; a rastreabilidade precisa permanecer.",
@@ -394,6 +415,11 @@ export const serviceInputsBySlug: Record<string, string[]> = {
     "Tipos, quantidades estimadas, acondicionamento, armazenamento e coleta praticados.",
     "Transportadores, destinadores, contratos, MTRs, CDFs e comprovantes disponíveis, quando houver.",
   ],
+  pgrss: [
+    "Tipo de estabelecimento, procedimentos realizados, equipe e estágio (em abertura ou em operação).",
+    "Resíduos gerados, recipientes, local de armazenamento, coleta e prestadores contratados.",
+    "PGRSS anterior, contratos e comprovantes de coleta e destinação, quando houver.",
+  ],
   "mtr-e-documentacao-de-residuos": [
     "Cadastro e perfil utilizado no Sistema MTR do IMA.",
     "Relação de resíduos, transportadores e destinadores utilizados.",
@@ -419,7 +445,8 @@ export const relatedServiceSlugs: Record<string, string[]> = {
   "autorizacao-corte-arvores-isoladas-cai": ["autorizacao-corte-vegetacao-auc", "projeto-recuperacao-area-degradada-prad", "diagnostico-e-enquadramento-ambiental"],
   "renovacao-e-regularizacao": ["licenciamento-ambiental", "gestao-de-condicionantes", "diagnostico-e-enquadramento-ambiental"],
   "gestao-de-condicionantes": ["renovacao-e-regularizacao", "licenciamento-ambiental", "mtr-e-documentacao-de-residuos"],
-  "planos-de-gerenciamento-de-residuos": ["mtr-e-documentacao-de-residuos", "licenciamento-ambiental", "gestao-de-condicionantes"],
+  "planos-de-gerenciamento-de-residuos": ["pgrss", "mtr-e-documentacao-de-residuos", "licenciamento-ambiental"],
+  pgrss: ["planos-de-gerenciamento-de-residuos", "mtr-e-documentacao-de-residuos", "licenciamento-ambiental"],
   "mtr-e-documentacao-de-residuos": ["planos-de-gerenciamento-de-residuos", "licenciamento-ambiental", "gestao-de-condicionantes"],
   "laudo-e-controle-acustico": ["licenciamento-ambiental", "diagnostico-e-enquadramento-ambiental", "renovacao-e-regularizacao"],
 };

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Image from "next/image";
+import { preload } from "react-dom";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import ServiceWhatsAppLink from "../../service-whatsapp-link";
@@ -8,6 +9,7 @@ import WhatsAppMark from "../../whatsapp-mark";
 import { SITE_URL } from "../../site-url";
 import { serviceInputsBySlug, servicePageBySlug, servicePages } from "../service-data";
 import { conversionPages } from "../conversion-data";
+import { seoRelatedLinks } from "../../seo-links";
 import { contactServicePageBySlug } from "../contact-service-data";
 import CommercialServiceDraftLanding from "../commercial-service-draft-landing";
 import { commercialServiceDraftBySlug, commercialServiceDrafts } from "../commercial-service-drafts";
@@ -15,24 +17,77 @@ import { commercialServiceDraftBySlug, commercialServiceDrafts } from "../commer
 type ServicePageProps = { params: Promise<{ slug: string }> };
 
 const serviceMetadataOverrides: Record<string, { title: string; description?: string }> = {
+  "licenciamento-ambiental": {
+    title: "Licenciamento Ambiental em Joinville: LAP, LAI, LAO | Envora",
+    description: "Licenciamento ambiental em Joinville: enquadramento, documentação técnica e protocolo da licença da sua empresa. Peça orçamento no WhatsApp.",
+  },
+  "lap-lai-lao": {
+    title: "Licença Ambiental LAP, LAI e LAO em Joinville | Envora",
+    description: "Obtenção de licença ambiental prévia, de instalação e de operação em Joinville: documentação, protocolo e acompanhamento. Peça orçamento no WhatsApp.",
+  },
   "autorizacao-ambiental-aua": {
     title: "Autorização Ambiental (AuA) em Joinville | Envora",
+    description: "Autorização Ambiental (AuA) em Joinville para atividades de menor impacto: enquadramento, documentos e requerimento. Peça orçamento no WhatsApp.",
   },
-  "autorizacao-corte-vegetacao-auc": {
-    title: "Autorização para corte de vegetação em Joinville | Envora",
+  "danc": {
+    title: "DANC em Joinville: dispensa de licenciamento | Envora",
+    description: "DANC em Joinville: conferimos se a atividade está fora da lista de licenciamento e preparamos o requerimento. Peça orçamento no WhatsApp.",
   },
-  "projeto-recuperacao-area-degradada-prad": {
-    title: "Projeto de recuperação de área degradada | Envora",
+  "cca": {
+    title: "CCA em Joinville: Certidão de Conformidade | Envora",
+    description: "CCA em Joinville: Certidão de Conformidade Ambiental para atividades abaixo do porte de licenciamento. Peça orçamento no WhatsApp.",
   },
-  "autorizacao-corte-arvores-isoladas-cai": {
-    title: "Autorização de corte de árvores isoladas | Envora",
-    description: "Consultoria para autorização de corte de árvores isoladas em Joinville, com análise do local, justificativa técnica e documentação aplicável.",
+  "renovacao-e-regularizacao": {
+    title: "Renovação de Licença Ambiental em Joinville | Envora",
+    description: "Renovação de licença ambiental e regularização em Joinville: prazos, condicionantes e documentação da sua operação. Peça orçamento no WhatsApp.",
+  },
+  "gestao-de-condicionantes": {
+    title: "Gestão de Condicionantes Ambientais em Joinville | Envora",
+    description: "Gestão de condicionantes da licença em Joinville: prazos, responsáveis e evidências organizados para você cumprir tudo. Peça orçamento no WhatsApp.",
+  },
+  "auto-de-infracao-ambiental": {
+    title: "Auto de Infração Ambiental em Joinville | Envora",
+    description: "Recebeu auto de infração ambiental em Joinville? Analisamos o auto, o prazo e as exigências técnicas. Peça orçamento no WhatsApp.",
+  },
+  "planos-de-gerenciamento-de-residuos": {
+    title: "PGRS, PGRSS e PGRCC em Joinville | Envora",
+    description: "Elaboração e revisão de PGRS, PGRSS e PGRCC em Joinville para clínicas, indústrias e obras. Peça orçamento no WhatsApp.",
+  },
+  "mtr-e-documentacao-de-residuos": {
+    title: "MTR e Documentação de Resíduos em Joinville | Envora",
+    description: "Organização de MTR, CDF e comprovantes de destinação de resíduos em Joinville e Santa Catarina. Peça orçamento no WhatsApp.",
+  },
+  "laudo-e-controle-acustico": {
+    title: "Laudo Acústico e Controle de Ruído em Joinville | Envora",
+    description: "Laudo e controle acústico em Joinville: identificamos a fonte do ruído e documentamos a conformidade. Peça orçamento no WhatsApp.",
+  },
+  "diagnostico-e-enquadramento-ambiental": {
+    title: "Enquadramento Ambiental em Joinville | Envora",
+    description: "Diagnóstico e enquadramento ambiental em Joinville: descubra se sua atividade precisa de licença, CCA ou DANC. Peça orçamento no WhatsApp.",
   },
   "responsabilidade-tecnica-ambiental": {
-    title: "Responsabilidade Técnica Ambiental em Joinville | Envora",
+    title: "Responsável Técnico Ambiental em Joinville (RT) | Envora",
+    description: "Responsabilidade técnica ambiental em Joinville: engenheiro ambiental responsável pela sua operação. Peça orçamento no WhatsApp.",
   },
   "outorga-e-regularizacao-de-uso-da-agua": {
-    title: "Outorga de uso da água em Joinville | Envora",
+    title: "Outorga de Uso da Água e Poços em Joinville | Envora",
+    description: "Outorga e regularização de poços e uso da água em Joinville: avaliamos seu caso e organizamos o pedido. Peça orçamento no WhatsApp.",
+  },
+  "autorizacao-corte-vegetacao-auc": {
+    title: "Corte de Vegetação (AuC) em Joinville | Envora",
+    description: "Autorização para corte de vegetação em Joinville: análise do local, justificativa e requerimento. Peça orçamento no WhatsApp.",
+  },
+  "autorizacao-corte-arvores-isoladas-cai": {
+    title: "Corte de Árvores Isoladas (CAI) em Joinville | Envora",
+    description: "Autorização para corte de árvores isoladas em Joinville: análise do local, justificativa e pedido. Peça orçamento no WhatsApp.",
+  },
+  "projeto-recuperacao-area-degradada-prad": {
+    title: "PRAD: Recuperação de Área Degradada em Joinville | Envora",
+    description: "PRAD em Joinville: diagnóstico da área, medidas de recuperação e documentação técnica. Peça orçamento no WhatsApp.",
+  },
+  "pgrss": {
+    title: "PGRSS em Joinville para Clínicas e Consultórios | Envora",
+    description: "PGRSS para clínicas, consultórios, veterinárias e laboratórios em Joinville: levantamento, plano e orientação. Peça orçamento no WhatsApp.",
   },
 };
 
@@ -144,6 +199,12 @@ const serviceVisualBySlug: Record<string, ServiceVisual> = {
     description: "O plano precisa caber na operação e resistir à conferência.",
     execution: "A partir da rotina de geração e movimentação dos resíduos, a Envora identifica o plano aplicável e estrutura a documentação técnica necessária.",
   },
+  pgrss: {
+    image: "/residuos-visual.webp",
+    headline: "Clínicas, consultórios e laboratórios.",
+    description: "O PGRSS organiza o que o estabelecimento gera de resíduo e o caminho de cada um, da separação à destinação.",
+    execution: "A partir da rotina do seu estabelecimento, a Envora levanta os resíduos gerados e prepara ou revisa o PGRSS no escopo contratado. Para começar, diga o seu ramo e o que precisa resolver.",
+  },
   "mtr-e-documentacao-de-residuos": {
     image: "/mtr-documentacao-visual.webp",
     headline: "Sem registro, a rastreabilidade quebra.",
@@ -235,7 +296,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
 export default async function ServicePage({ params }: ServicePageProps) {
   const { slug } = await params;
   if (slug === "danc-e-cca") redirect("/servicos/danc");
-  if (["pgrs", "pgrss", "pgrcc"].includes(slug)) redirect("/servicos/planos-de-gerenciamento-de-residuos");
+  if (["pgrs", "pgrcc"].includes(slug)) redirect("/servicos/planos-de-gerenciamento-de-residuos");
   const draft = commercialServiceDraftBySlug.get(slug);
   if (draft) {
     return <CommercialServiceDraftLanding content={draft} />;
@@ -275,6 +336,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
     description: service.intro,
     execution: "Você explica o que precisa. A Envora organiza a condução técnica prevista no escopo contratado.",
   };
+  if (!isLicenseJourney) preload(visual.image, { as: "image", fetchPriority: "high" });
   const contactLinkProps = {
     service: service.shortTitle,
     message: contactService?.contact.message,
@@ -394,6 +456,18 @@ export default async function ServicePage({ params }: ServicePageProps) {
               <Link href="/servicos/inscricao-inicial-car"><strong>Inscrição inicial no CAR</strong><span>Cadastro declaratório, distinto do licenciamento ambiental.</span></Link>
               <Link href="/servicos/avaliacao-de-passivo-ambiental"><strong>Avaliação de passivo ambiental</strong><span>Avaliação técnica com escopo definido caso a caso.</span></Link>
               <Link href="/servicos/lac-transporte-produtos-perigosos"><strong>LAC para transporte em SC</strong><span>Avaliação da rota estadual prevista na IN IMA nº 77.</span></Link>
+            </div>
+          </section>
+        )}
+
+        {(seoRelatedLinks[`/servicos/${service.slug}`] ?? []).length > 0 && (
+          <section className="service-related-links" aria-labelledby="service-seo-links-title">
+            <p className="section-index">Leia também</p>
+            <h2 id="service-seo-links-title">Conteúdos e serviços relacionados.</h2>
+            <div className="service-related-links-grid">
+              {seoRelatedLinks[`/servicos/${service.slug}`].map((item) => (
+                <Link href={item.href} key={item.href}><strong>{item.label}</strong><span>{item.text}</span></Link>
+              ))}
             </div>
           </section>
         )}

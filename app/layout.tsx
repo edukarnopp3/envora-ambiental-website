@@ -9,12 +9,12 @@ const GOOGLE_TAG_ID = process.env.NEXT_PUBLIC_GOOGLE_TAG_ID ?? "AW-18413899550";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Envora | Consultoria Ambiental em Joinville",
+  title: "Consultoria Ambiental em Joinville | Licenças | Envora",
   description:
-    "Licenciamento, regularização e resíduos em Joinville. Consultoria ambiental para autos de infração, controle acústico e exigências técnicas.",
+    "Licenciamento ambiental, PGRSS, DANC, CCA e autos de infração em Joinville, conduzidos por engenheiro ambiental. Peça seu orçamento no WhatsApp.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Envora | Consultoria Ambiental em Joinville",
+    title: "Consultoria Ambiental em Joinville | Licenças | Envora",
     description:
       "Regularização com clareza técnica, escopo transparente e acompanhamento ambiental em Joinville.",
     type: "website",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Envora | Consultoria Ambiental em Joinville",
+    title: "Consultoria Ambiental em Joinville | Licenças | Envora",
     description: "Consultoria ambiental em Joinville para licenciamento, regularização e gestão de resíduos.",
     images: ["/og.png"],
   },
